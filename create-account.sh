@@ -211,6 +211,8 @@ echo "5/5 Signing and refreshing..."
 codesign --force --deep --sign - "$E" 2>&1 | tail -1
 codesign --force --deep --sign - "$A" 2>&1 | tail -1
 codesign --verify --deep "$A" && echo "signature ok"
+# Make the launcher keep the copy up to date with the main app.
+"$(cd "$(dirname "$0")" && pwd)/update-account.sh" --install "$A"
 LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 "$LSREG" -f "$A" 2>/dev/null || true
 touch "$E" "$A"; killall Dock || true

@@ -187,7 +187,15 @@ Things that were hard to discover (in case you do it by hand):
 
 ## Updating, removing, more accounts
 
-**When Claude Desktop updates**, the copy does **not** update itself. Run the same command again: it rebuilds the app and **keeps your session** (it lives in the profile, outside the app).
+**When Claude Desktop updates**, the copy cannot use Claude's own updater, so its launcher does it: every time you open `<NAME>.app`, it compares versions with `/Applications/Claude.app` and, if the main app is newer, rebuilds the copy before opening it (a couple of minutes, with a notification). The icon and the session are kept. A copy that is already running is left alone, so quit it and open it from the launcher.
+
+For an app created with an older version of the script, turn this on once:
+
+```bash
+./update-account.sh --install ~/Applications/"Claude Work.app"
+```
+
+If you pinned the copy to the Dock, note that the Dock icon opens the copy directly and skips the check; open it from Spotlight or `~/Applications` to update it.
 
 **Remove an account:** drag `~/Applications/<NAME>.app` to the Trash. To delete the session too:
 
@@ -207,7 +215,7 @@ rm -rf "$HOME/Library/Application Support/Claude-Work"   # for an app called "Cl
 | `Unable to find helper app` | `CFBundleName` was changed | Keep it as `Claude` |
 | Will not start, "incorrect executable format" | Broken signature or non-binary executable | Re-run the script |
 | `swiftc` or `clang` not found | No Xcode Command Line Tools | `xcode-select --install` |
-| App stopped working after a Claude update | The copy is out of date | Re-run the script |
+| App stopped working after a Claude update | The copy is out of date | Quit it and open it from its launcher, or run `./update-account.sh` |
 
 ## License
 
