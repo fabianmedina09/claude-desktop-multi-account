@@ -195,7 +195,7 @@ For an app created with an older version of the script, turn this on once:
 ./update-account.sh --install ~/Applications/"Claude Work.app"
 ```
 
-If you pinned the copy to the Dock, note that the Dock icon opens the copy directly and skips the check; open it from Spotlight or `~/Applications` to update it.
+A copy pinned to the Dock checks too: a small gate inside it hands an outdated copy to the launcher. The gate needs `clang` and is added the first time the launcher runs while the copy is closed.
 
 **Remove an account:** drag `~/Applications/<NAME>.app` to the Trash. To delete the session too:
 
